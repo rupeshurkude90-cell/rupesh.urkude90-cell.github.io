@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="InfraSight AI — intelligent infrastructure discovery, inventory and AI-assisted operations case study by Rupesh Urkude.">
+  <title>InfraSight AI | Rupesh Urkude</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">RU<span>.</span></a>
+  <nav>
+    <a href="../index.html#projects">All projects</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main class="case-main">
+  <a class="back-link" href="../index.html#projects">← Back to portfolio</a>
+  <section class="case-hero">
+    <p class="eyebrow">TECHNICAL PORTFOLIO · PROJECT CASE STUDY</p>
+    <h1>InfraSight AI</h1>
+    <p class="case-subtitle">Intelligent Infrastructure Discovery, Inventory & AI-Assisted Operations</p>
+  </section>
+  <div class="case-layout">
+    <article class="case-content">
+<section class="content-section"><h2>Project Overview</h2><p>InfraSight AI is an infrastructure visibility and operations project designed to discover devices on a network, collect available inventory and health information, and make the resulting data easier to interpret. The v2.5 direction extends the discovery and inventory foundation with an AI-assisted copilot experience for operational analysis and troubleshooting guidance.</p></section>
+<section class="content-section"><h2>Business Challenge</h2><p>Infrastructure teams need an accessible view of devices connected to their environment, but asset details can be distributed across endpoints and network tools. Manual discovery and investigation can slow down inventory validation and initial fault triage. The project explores how automated discovery, structured inventory and AI-assisted interpretation can bring these activities into one workflow.</p></section>
+<section class="content-section"><h2>Solution Implemented</h2><p>The project uses a Python-based discovery and monitoring application with a local FastAPI service. The application performs network discovery, collects device information where it is available, exposes service health through an API endpoint, and provides an interface for reviewing discovered assets. Gemini API integration was used for AI-assisted analysis and recommendations. The desktop distribution was packaged for Windows using PyInstaller, with an installer workflow explored through Inno Setup.</p><p>Device-level data availability depends on the endpoint, network access and supported discovery protocols. The case study therefore distinguishes discovered information from fields that may remain unknown without additional device credentials or protocol support.</p></section>
+<section class="content-section"><h2>Key Capabilities</h2><ul>
+<li><strong>Network discovery:</strong> Identifies reachable devices on the local network and builds an inventory of discovered endpoints.</li>
+<li><strong>Device inventory:</strong> Captures available attributes such as IP address, MAC address, device identity and hardware information when exposed by the target device.</li>
+<li><strong>Health visibility:</strong> Supports review of available CPU, memory and storage indicators for supported systems.</li>
+<li><strong>AI-assisted troubleshooting:</strong> Uses Gemini API integration to help interpret infrastructure observations and suggest investigation or remediation steps.</li>
+<li><strong>Service health endpoint:</strong> Includes a FastAPI health endpoint used to verify that the local service is running.</li>
+<li><strong>Desktop packaging:</strong> Includes a Windows executable and installer packaging workflow for easier demonstration and deployment.</li>
+<li><strong>Reporting direction:</strong> PDF and email reporting were part of the product direction; describe these as implemented only where the current build has been validated.</li>
+</ul></section>
+<section class="content-section"><h2>Technology Stack</h2><ul>
+<li><strong>Python 3.12:</strong> Core application and infrastructure discovery logic.</li>
+<li><strong>FastAPI / Uvicorn:</strong> Local API service and health endpoint.</li>
+<li><strong>Google Gemini API:</strong> AI-assisted interpretation and troubleshooting recommendations.</li>
+<li><strong>PyInstaller:</strong> Windows executable packaging.</li>
+<li><strong>Inno Setup:</strong> Windows installer creation workflow.</li>
+<li><strong>Network discovery and device protocols:</strong> Used to identify reachable devices; the depth of inventory depends on endpoint and protocol support.</li>
+</ul></section>
+<section class="content-section"><h2>Architecture & Workflow</h2><ul>
+<li><strong>1. Launch:</strong> The desktop application starts the local application services.</li>
+<li><strong>2. Discovery:</strong> The discovery component scans the configured network range and identifies reachable devices.</li>
+<li><strong>3. Inventory:</strong> Available device attributes are collected and normalized for display.</li>
+<li><strong>4. Monitoring:</strong> Supported health indicators are surfaced for operational review.</li>
+<li><strong>5. AI assistance:</strong> Selected observations can be sent to the Gemini-powered analysis layer for troubleshooting guidance.</li>
+<li><strong>6. Validation:</strong> The local API health endpoint and packaged application are checked during testing.</li>
+</ul><p><strong>Conceptual flow:</strong> Windows Desktop Application → Python Discovery & Inventory → FastAPI Service → Device Data / Health View → Gemini API Assistance.</p></section>
+<section class="content-section"><h2>Engineering Challenges</h2><ul>
+<li><strong>Device identification:</strong> Discovery can find devices without necessarily identifying their make, model or operating system. More detailed identification requires suitable protocols, permissions and device-specific support.</li>
+<li><strong>Network scan behaviour:</strong> Discovery needs to be controlled to avoid excessive resource use or disruptive background activity.</li>
+<li><strong>Packaging and runtime:</strong> Desktop packaging required attention to executable entry points, bundled dependencies and process lifecycle.</li>
+<li><strong>AI service reliability:</strong> External model availability and quota limits can affect AI-assisted operations; the application should handle failures without blocking core discovery.</li>
+</ul></section>
+<section class="content-section"><h2>My Role & Contribution</h2><p>I drove the solution concept, technical design and iterative implementation across the Python application, API service, discovery workflow, AI integration and Windows packaging. I also investigated runtime and packaging issues, reviewed discovery results, and worked through limitations in device identification and background process behaviour.</p></section>
+<section class="content-section"><h2>Business Value</h2><p>The project demonstrates a practical approach to improving infrastructure visibility by combining automated discovery, structured inventory and AI-assisted operational guidance. Its value proposition is to reduce manual effort during initial asset discovery and provide engineers with a more consistent starting point for investigation. Quantified time savings or production-scale outcomes should be added only after they have been measured in a representative environment.</p></section>
+<section class="content-section"><h2>Implementation Status & Roadmap</h2><ul>
+<li><strong>Project foundation:</strong> Python application, local API service and network discovery workflow developed.</li>
+<li><strong>AI integration:</strong> Gemini API integration explored for infrastructure analysis and recommendations.</li>
+<li><strong>Packaging:</strong> Windows executable and installer workflow developed and tested during iteration.</li>
+<li><strong>Further validation:</strong> Broader device coverage, protocol-based inventory enrichment, scan performance and deployment hardening remain important validation areas.</li>
+<li><strong>Roadmap:</strong> Improve device fingerprinting, add controlled monitoring schedules, strengthen alerting, and validate reporting and enterprise deployment workflows.</li>
+</ul></section>
+<section class="content-section"><h2>Project Screenshots</h2><p class="muted">Add reviewed application screenshots to <code>assets/images/infrasight-ai/</code> and update the image paths below. Do not publish screenshots containing API keys, internal IP addresses, hostnames, customer details or other confidential information.</p>
+<div class="gallery">
+  <figure><img loading="lazy" src="../assets/images/infrasight-ai/screenshot-01.png" alt="InfraSight AI dashboard screenshot"><figcaption>Application overview</figcaption></figure>
+  <figure><img loading="lazy" src="../assets/images/infrasight-ai/screenshot-02.png" alt="InfraSight AI network discovery screenshot"><figcaption>Network discovery</figcaption></figure>
+</div></section>
+
+    </article>
+    <aside class="case-aside">
+      <h3>Project at a glance</h3>
+      <p>Infrastructure discovery and AI-assisted operations</p>
+      <p>Python application · FastAPI service · Gemini integration · Windows packaging</p>
+      <a class="button primary" href="../index.html#projects">Explore other projects</a>
+    </aside>
+  </div>
+</main>
+<footer><p>© 2026 Rupesh Urkude · Technical Portfolio</p></footer>
+</body>
+</html>

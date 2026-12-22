@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Infrastructure Troubleshooting Assistant — agentic infrastructure operations prototype case study by Rupesh Urkude.">
+  <title>AI Infrastructure Troubleshooting Assistant | Rupesh Urkude</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">RU<span>.</span></a>
+  <nav>
+    <a href="../index.html#projects">All projects</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main class="case-main">
+  <a class="back-link" href="../index.html#projects">← Back to portfolio</a>
+  <section class="case-hero">
+    <p class="eyebrow">TECHNICAL PORTFOLIO · PROJECT CASE STUDY</p>
+    <h1>AI Infrastructure Troubleshooting Assistant</h1>
+    <p class="case-subtitle">Agentic AI for Infrastructure Diagnostics & Incident Assistance</p>
+  </section>
+  <div class="case-layout">
+    <article class="case-content">
+<section class="content-section"><h2>Project Overview</h2><p>The AI Infrastructure Troubleshooting Assistant is an engineering prototype that explores the use of an LLM-powered assistant alongside infrastructure tools and incident-management functions. The objective is to help an engineer investigate an infrastructure issue, gather relevant diagnostic context and receive structured troubleshooting guidance rather than relying only on a free-form chat response.</p></section>
+<section class="content-section"><h2>Business Challenge</h2><p>Infrastructure incidents often require engineers to collect diagnostic information, interpret signals from multiple systems and decide on the next investigation step. Repetitive first-level triage can consume time, while unstructured notes can make incident handling inconsistent. This project explores a tool-assisted assistant that can connect natural-language requests to defined infrastructure and incident operations.</p></section>
+<section class="content-section"><h2>Solution Approach</h2><p>The prototype combines a Python application, an LLM integration and callable tools. The development work included infrastructure-oriented tools and an incident-management component, with the model used to interpret the request and assist with selecting or explaining relevant actions. The design keeps operational functions in explicit tools rather than treating the language model as a direct source of infrastructure truth.</p><p>Any action that changes infrastructure should require explicit authorization, validation and human approval. The assistant should initially be used for read-only diagnostics and recommendations.</p></section>
+<section class="content-section"><h2>Key Capabilities & Design</h2><ul>
+<li><strong>Natural-language intake:</strong> Accepts an infrastructure question or incident description.</li>
+<li><strong>Tool-assisted diagnostics:</strong> Uses defined infrastructure tools to retrieve diagnostic context where connected and supported.</li>
+<li><strong>Incident workflow integration:</strong> Includes an incident-management tool component for incident-oriented tasks.</li>
+<li><strong>AI-assisted reasoning:</strong> Uses the LLM to summarize returned information and propose investigation steps.</li>
+<li><strong>Human-in-the-loop approach:</strong> Keeps remediation decisions and potentially disruptive actions under engineer control.</li>
+</ul></section>
+<section class="content-section"><h2>Technology Stack</h2><ul>
+<li><strong>Python:</strong> Assistant logic and tool implementation.</li>
+<li><strong>Google Gemini API / GenAI SDK:</strong> Model integration used during the prototype work.</li>
+<li><strong>Infrastructure tools:</strong> Explicit functions for infrastructure-oriented diagnostics.</li>
+<li><strong>Incident manager:</strong> Tool component for incident workflow operations.</li>
+</ul></section>
+<section class="content-section"><h2>Workflow</h2><ul>
+<li><strong>1. Incident input:</strong> An engineer describes an issue or asks an infrastructure question.</li>
+<li><strong>2. Request interpretation:</strong> The assistant identifies the diagnostic information or operation needed.</li>
+<li><strong>3. Tool invocation:</strong> The assistant invokes an available infrastructure or incident-management tool when appropriate.</li>
+<li><strong>4. Evidence-based response:</strong> Tool results are returned to the model and used to prepare a summary and recommended next steps.</li>
+<li><strong>5. Engineer validation:</strong> The engineer reviews the evidence and decides whether to proceed with remediation.</li>
+</ul><p><strong>Conceptual flow:</strong> Engineer → Python Assistant → LLM → Infrastructure / Incident Tools → Tool Results → Troubleshooting Summary → Engineer Approval.</p></section>
+<section class="content-section"><h2>Engineering Considerations</h2><ul>
+<li><strong>Tool contracts:</strong> Each tool needs defined parameters, validation and predictable result formats.</li>
+<li><strong>Evidence versus inference:</strong> The assistant must distinguish observed diagnostic output from model-generated hypotheses.</li>
+<li><strong>Operational safety:</strong> Remediation tools should be permission-controlled, logged and gated by human approval.</li>
+<li><strong>Failure handling:</strong> Tool errors, missing data and model service failures should be surfaced clearly instead of being presented as successful diagnostics.</li>
+<li><strong>Security:</strong> Credentials and sensitive infrastructure data must be protected and excluded from public logs and portfolio screenshots.</li>
+</ul></section>
+<section class="content-section"><h2>My Role & Contribution</h2><p>I explored the assistant architecture, implemented Python-based tool components for infrastructure and incident workflows, and integrated the model layer to support tool-assisted troubleshooting. The work focused on connecting infrastructure operations with an AI interaction model while keeping diagnostic execution explicit and reviewable.</p></section>
+<section class="content-section"><h2>Business Value</h2><p>The approach can provide engineers with a more consistent starting point for incident triage by organizing diagnostic evidence and suggesting next steps. Its potential value includes reduced repetitive investigation effort, clearer incident summaries and more repeatable operational workflows. These benefits require validation through measured incident scenarios before they can be claimed as realized outcomes.</p></section>
+<section class="content-section"><h2>Implementation Status & Roadmap</h2><ul>
+<li><strong>Prototype components:</strong> Python assistant structure, infrastructure tool functions and incident-management component explored.</li>
+<li><strong>Model integration:</strong> Gemini-based LLM integration used during development.</li>
+<li><strong>Validation needed:</strong> End-to-end tool execution, error handling, access controls and incident workflow behaviour should be tested against representative scenarios.</li>
+<li><strong>Roadmap:</strong> Add structured tool schemas, role-based access, audit logging, runbooks, evaluation datasets and approval gates for any state-changing operations.</li>
+</ul></section>
+<section class="content-section"><h2>Project Screenshots</h2><p class="muted">Add reviewed screenshots to <code>assets/images/ai-infrastructure-assistant/</code> and update the image paths below. Do not expose credentials, internal infrastructure identifiers, incident data or customer information.</p>
+<div class="gallery">
+  <figure><img loading="lazy" src="../assets/images/ai-infrastructure-assistant/screenshot-01.png" alt="AI Infrastructure Troubleshooting Assistant interface"><figcaption>Assistant interface</figcaption></figure>
+  <figure><img loading="lazy" src="../assets/images/ai-infrastructure-assistant/screenshot-02.png" alt="AI Infrastructure Troubleshooting Assistant tool output"><figcaption>Tool-assisted diagnostic output</figcaption></figure>
+</div></section>
+
+    </article>
+    <aside class="case-aside">
+      <h3>Project at a glance</h3>
+      <p>AI-assisted infrastructure operations prototype</p>
+      <p>Python · Gemini API · Infrastructure tools · Incident workflow</p>
+      <a class="button primary" href="../index.html#projects">Explore other projects</a>
+    </aside>
+  </div>
+</main>
+<footer><p>© 2026 Rupesh Urkude · Technical Portfolio</p></footer>
+</body>
+</html>

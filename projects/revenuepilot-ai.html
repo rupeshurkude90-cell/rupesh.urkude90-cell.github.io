@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RevenuePilot AI — multi-agent sales workflow automation case study by Rupesh Urkude.">
+  <title>RevenuePilot AI | Rupesh Urkude</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">RU<span>.</span></a>
+  <nav>
+    <a href="../index.html#projects">All projects</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main class="case-main">
+  <a class="back-link" href="../index.html#projects">← Back to portfolio</a>
+  <section class="case-hero">
+    <p class="eyebrow">TECHNICAL PORTFOLIO · PROJECT CASE STUDY</p>
+    <h1>RevenuePilot AI</h1>
+    <p class="case-subtitle">Multi-Agent AI Platform for Intelligent Sales Workflows</p>
+  </section>
+  <div class="case-layout">
+    <article class="case-content">
+<section class="content-section"><h2>Project Overview</h2><p>RevenuePilot AI is a multi-agent sales automation concept and working prototype designed to coordinate focused AI agents across key sales activities. The project explores how agent-based workflows can support lead research, marketing content, customer communication and presentation preparation through a common application experience.</p></section>
+<section class="content-section"><h2>Business Challenge</h2><p>Sales teams often perform lead research, campaign preparation, customer communication and presentation creation across separate tools and manual processes. This creates context switching, repeated effort and inconsistent hand-offs. RevenuePilot AI explores an orchestrated workflow in which specialist agents handle defined tasks while a central application coordinates execution and presents the outputs.</p></section>
+<section class="content-section"><h2>Solution Implemented</h2><p>The prototype was developed as a Python-based application with a Streamlit user interface and a multi-agent workflow. The solution separates sales activities into specialist agents and uses an orchestrated execution model to invoke the relevant agent for a task. Gemini API was used as the model integration during prototype development. The implementation also included configuration and retry handling to manage transient service errors and model quota constraints.</p></section>
+<section class="content-section"><h2>Agent Model & Key Capabilities</h2><ul>
+<li><strong>Lead Agent:</strong> Supports lead-related research and lead workflow tasks.</li>
+<li><strong>Marketing Agent:</strong> Assists with campaign concepts and marketing content generation.</li>
+<li><strong>Communication Agent:</strong> Assists with customer-facing communication drafts.</li>
+<li><strong>Presentation Agent:</strong> Supports the preparation of sales presentation content.</li>
+<li><strong>Orchestration:</strong> Coordinates the specialist agent workflows through the application.</li>
+<li><strong>Interactive interface:</strong> Streamlit provides the user-facing navigation and workflow experience.</li>
+</ul><p>These capabilities describe the prototype's intended agent responsibilities. Any individual workflow should be presented as production-ready only after its end-to-end behaviour has been validated.</p></section>
+<section class="content-section"><h2>Technology Stack</h2><ul>
+<li><strong>Python:</strong> Application logic and agent implementation.</li>
+<li><strong>Streamlit:</strong> Interactive application interface.</li>
+<li><strong>Google Gemini API:</strong> LLM integration used in the prototype.</li>
+<li><strong>Agent modules and orchestration:</strong> Separation of lead, marketing, communication and presentation workflows.</li>
+<li><strong>JSON-based configuration/data:</strong> Application configuration and product data inputs.</li>
+</ul></section>
+<section class="content-section"><h2>Workflow &amp; Application Architecture</h2><ul>
+<li><strong>1. User input:</strong> The user selects a sales workflow and provides relevant context through the Streamlit application.</li>
+<li><strong>2. Task routing:</strong> The orchestrator determines which specialist agent should handle the task.</li>
+<li><strong>3. Agent execution:</strong> The selected agent processes the request using the configured LLM integration.</li>
+<li><strong>4. Output presentation:</strong> The generated result is returned to the Streamlit interface for review.</li>
+<li><strong>5. Iteration:</strong> The user can refine inputs and repeat the workflow.</li>
+</ul><p><strong>Application flow:</strong> Streamlit UI → Agent Orchestrator → Lead / Marketing / Communication / Presentation Agent → Gemini API → Result returned to UI.</p></section>
+<section class="content-section"><h2>Deployment Architecture</h2>
+<p>RevenuePilot AI was explored through two deployment approaches using the same core application concept. The containerized approach demonstrates portability and consistent runtime packaging, while the hosted GitHub-to-Streamlit approach provides an accessible cloud demonstration. These are two delivery paths for one product, not two separate projects.</p>
+<h3>1. Docker containerized deployment</h3>
+<p>The Docker approach packages the Python and Streamlit application with its runtime dependencies into a container image. The container can then be run in an environment with Docker support. This approach is useful for repeatable setup and portability across compatible environments.</p>
+<p><strong>Conceptual flow:</strong> Python / Streamlit Application → Docker Image → Docker Container → Agent Workflows → Gemini API.</p>
+<ul>
+<li>Packages the application and required dependencies into a container image.</li>
+<li>Supports a consistent runtime across compatible Docker environments.</li>
+<li>Separates application runtime configuration from the application source.</li>
+<li>Requires valid environment configuration and secure handling of the Gemini API key.</li>
+</ul>
+<h3>2. GitHub + Streamlit Community Cloud deployment</h3>
+<p>The hosted approach connects the project repository on GitHub to Streamlit Community Cloud, which builds and runs the Streamlit application as a hosted demonstration. Application secrets, including the model API key, must be configured through the hosting platform's secrets facility rather than committed to the repository.</p>
+<p><strong>Conceptual flow:</strong> GitHub Repository → Streamlit Community Cloud → Hosted Streamlit Application → Agent Workflows → Gemini API.</p>
+<ul>
+<li>Uses GitHub as the source repository for the hosted application.</li>
+<li>Provides a browser-accessible demonstration without requiring users to run the application locally.</li>
+<li>Uses platform-managed secrets for sensitive configuration.</li>
+<li>Supports updates through the repository-based deployment workflow; this should not be described as a fully engineered CI/CD pipeline unless additional automated checks and release controls are implemented.</li>
+</ul>
+<h3>Deployment approach comparison</h3>
+<ul>
+<li><strong>Docker:</strong> Best suited to portable, container-based execution where the target environment supports Docker.</li>
+<li><strong>Streamlit Community Cloud:</strong> Best suited to sharing and demonstrating the application through a hosted browser interface.</li>
+<li><strong>Shared application layer:</strong> Both approaches use the same product concept, Streamlit interface, agent workflows and Gemini integration, subject to the configuration and code version deployed.</li>
+</ul>
+<p><strong>Implementation note:</strong> These descriptions document the two approaches explored. Production availability, deployment automation, security hardening and operational monitoring should only be claimed where independently implemented and validated.</p>
+</section>
+<section class="content-section"><h2>Engineering Challenges</h2><ul>
+<li><strong>Model availability:</strong> Prototype testing encountered transient service availability errors and rate/quota limits. These need controlled retry, timeout and fallback behaviour.</li>
+<li><strong>Agent boundaries:</strong> Each agent needs a clear responsibility, input contract and output format to avoid overlapping or inconsistent results.</li>
+<li><strong>Application state:</strong> Multi-step workflows require reliable state handling so navigation between sections does not lose context or leave views blank.</li>
+<li><strong>Data dependencies:</strong> Campaign and product workflows depend on valid structured input data and configuration.</li>
+</ul></section>
+<section class="content-section"><h2>My Role & Contribution</h2><p>I defined the product workflow, separated the sales use cases into specialist agents, developed the application structure and iterated on the Streamlit experience and model integration. I also investigated API availability and quota errors, configuration mismatches, missing data dependencies and UI workflow issues during prototype testing.</p></section>
+<section class="content-section"><h2>Business Value</h2><p>RevenuePilot AI demonstrates how agentic workflows can support repeatable sales activities and reduce the manual effort involved in preparing sales materials and communications. The prototype provides a foundation for evaluating agent orchestration, workflow boundaries and human review. Business impact should be quantified through measured task completion time, output quality and user adoption during a controlled pilot.</p></section>
+<section class="content-section"><h2>Implementation Status & Roadmap</h2><ul>
+<li><strong>Prototype:</strong> Multi-agent application structure and Streamlit interface developed.</li>
+<li><strong>Agent workflows:</strong> Lead, marketing, communication and presentation agent paths established and iterated.</li>
+<li><strong>LLM integration:</strong> Gemini API integration tested; external service quotas and availability were observed constraints.</li>
+<li><strong>Next steps:</strong> Stabilize each agent workflow, formalize schemas, add observability and audit logs, implement robust retries and human approval, and validate end-to-end scenarios.</li>
+<li><strong>Productization:</strong> Security, tenant isolation, data governance, monitoring, evaluation and deployment controls would be required before production commercialization.</li>
+</ul></section>
+<section class="content-section"><h2>Project Screenshots</h2><p class="muted">Add reviewed screenshots to <code>assets/images/revenuepilot-ai/</code> and update the image paths below. Remove customer information, credentials, API keys and other confidential data before publishing.</p>
+<div class="gallery">
+  <figure><img loading="lazy" src="../assets/images/revenuepilot-ai/screenshot-01.png" alt="RevenuePilot AI application overview"><figcaption>Application overview</figcaption></figure>
+  <figure><img loading="lazy" src="../assets/images/revenuepilot-ai/screenshot-02.png" alt="RevenuePilot AI agent workflow"><figcaption>Agent workflow</figcaption></figure>
+</div></section>
+
+    </article>
+    <aside class="case-aside">
+      <h3>Project at a glance</h3>
+      <p>Agentic AI and sales workflow automation</p>
+      <p>Python · Streamlit · Docker · GitHub · Gemini API prototype</p>
+      <a class="button primary" href="../index.html#projects">Explore other projects</a>
+    </aside>
+  </div>
+</main>
+<footer><p>© 2026 Rupesh Urkude · Technical Portfolio</p></footer>
+</body>
+</html>
